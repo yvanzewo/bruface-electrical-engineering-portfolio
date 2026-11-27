@@ -1,0 +1,20 @@
+// Lab 4: Question 3.1 - Multiplication using IS[2]
+// Inputs: 1, 2
+// Outputs: 4 (MSB), 3 (LSB)
+
+movi 1, 0x0ffF         // Initialize Multiplicand
+nop
+movi 2, 0x0ffF         // Initialize Multiplier
+nop
+
+// Step 1: Execute hardware multiplication
+// Hardware rule: R[regA] = LSB, R[regA-1] = MSB
+mul 4, 1, 2            // Register 4 now has LSB; Register 3 now has MSB
+
+// Step 2: Swap registers to match assignment (LSB in 3, MSB in 4)
+// Use Register 5 as temporary storage
+add 5, 3, 0            // Move MSB (from 3) to 5[cite: 2]
+add 3, 4, 0            // Move LSB (from 4) to 3[cite: 2]
+add 4, 5, 0            // Move MSB (from 5) to 4[cite: 2]
+
+end: halt              // Final result: 4 (MSB), 3 (LSB)[cite: 1, 2]
